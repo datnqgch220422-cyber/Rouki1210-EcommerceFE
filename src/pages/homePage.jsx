@@ -9,11 +9,12 @@ import EditorialBanner from "../components/Editorialbanner";
 import CartPanel from "../components/CardPanel";
 import Toast from "../components/Toast";
 import ShoppingCart from "./shoppingCart";
+import Footer from "../components/Footer";
 
 
 export default function App() {
     const [cartOpen, setCartOpen] = useState(false);
-    const [page, setPage] = useState("home"); // "home" | "cart"
+    const [page, setPage] = useState("home"); 
     const [orderData, setOrderData] = useState(null);
     const { cart, setCart, cartCount, addToCart, updateQty, removeItem, toastMsg } = useCart();
 
@@ -62,6 +63,8 @@ export default function App() {
                     onContinueShopping={goHome}
                 />
             )}
+
+            <Footer />
 
             {/* ── Cart drawer (available from any page) ── */}
             {cartOpen && (
